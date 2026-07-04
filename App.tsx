@@ -29,10 +29,18 @@ export default function App() {
           <Stack.Screen
             name="ProductDetail"
             component={ProductDetail}
+            options={{
+              headerShown: true,
+              title: "Back", 
+            }}
           />
           <Stack.Screen
             name="Favorites"
             component={ProductFav}
+            options={{
+              headerShown: true,
+              title: "", 
+            }}
           />
         </Stack.Navigator>
       </NavigationContainer>

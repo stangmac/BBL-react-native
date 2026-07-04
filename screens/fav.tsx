@@ -56,7 +56,7 @@ export default function ProductFav({ navigation }: any) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fff" },
 
-  header: { paddingHorizontal: 24, paddingBottom: 10 },
+  header: { paddingHorizontal: 24 },
   eyebrow: {
     fontSize: 11,
     letterSpacing: 2,
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     marginBottom: 4,
   },
-  title: { fontSize: 26, fontWeight: "700", color: "#111" },
+  title: { fontSize: 26, fontWeight: "700", color: "#111", paddingBottom: 10 },
 
   listContent: { paddingHorizontal: 24, paddingBottom: 20 },
 
