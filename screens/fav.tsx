@@ -3,46 +3,85 @@ import React from "react";
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useFavorites } from "../FavoritesContext";
 
-export default function ProductFav() {
+export default function ProductFav({ navigation }: any) {
   const { favorites, removeFavorite } = useFavorites();
 
   function renderItem({ item }: any) {
     return (
-      <View style={styles.card}>
-        <Image source={{ uri: item.image }} style={styles.image} />
-        <View style={{ flex: 1 }}>
-          <Text numberOfLines={2}>{item.title}</Text>
+      <TouchableOpacity
+        style={styles.card}
+        activeOpacity={0.6}
+        onPress={() => navigation.navigate("ProductDetail", { product: item })}
+      >
+        <Image source={{ uri: item.image }} style={styles.image} resizeMode="contain" />
+        <View style={styles.cardInfo}>
+          <Text numberOfLines={2} style={styles.itemTitle}>{item.title}</Text>
           <Text style={styles.price}>${item.price}</Text>
         </View>
-        <TouchableOpacity onPress={() => removeFavorite(item.id)}>
-          <Text style={{ color: "red" }}>ลบ</Text>
+        <TouchableOpacity
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          onPress={() => removeFavorite(item.id)}
+        >
+          <Text style={styles.remove}>Remove</Text>
         </TouchableOpacity>
-      </View>
+      </TouchableOpacity>
     );
   }
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <Text style={styles.title}>My Favorites</Text>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.eyebrow}>SAVED</Text>
+        <Text style={styles.title}>My Favorites</Text>
+      </View>
 
-      {favorites.length === 0 && (
-        <Text style={{ textAlign: "center", marginTop: 20 }}>
-          ยังไม่มีรายการโปรด
-        </Text>
+      {favorites.length === 0 ? (
+        <View style={styles.emptyWrap}>
+          <Text style={styles.emptyText}>No favorites yet</Text>
+          <Text style={styles.emptySub}>Items you like will appear here</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={favorites}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={renderItem}
+          contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
+        />
       )}
-
-      <FlatList
-        data={favorites}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={renderItem}
-      />
     </SafeAreaView>
   )
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 20, fontWeight: "bold", margin: 10 },
-  card: { flexDirection: "row", padding: 10, borderBottomWidth: 1, borderColor: "#eee", alignItems: "center" },
-  image: { width: 60, height: 60, marginRight: 10 },
-  price: { color: "green" },
+  container: { flex: 1, backgroundColor: "#fff" },
+
+  header: { paddingHorizontal: 24, paddingBottom: 10 },
+  eyebrow: {
+    fontSize: 11,
+    letterSpacing: 2,
+    color: "#999",
+    fontWeight: "600",
+    marginBottom: 4,
+  },
+  title: { fontSize: 26, fontWeight: "700", color: "#111" },
+
+  listContent: { paddingHorizontal: 24, paddingBottom: 20 },
+
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 18,
+    borderBottomWidth: 1,
+    borderBottomColor: "#f0f0f0",
+  },
+  image: { width: 64, height: 64, marginRight: 16 },
+  cardInfo: { flex: 1 },
+  itemTitle: { fontSize: 14, color: "#222", marginBottom: 6, lineHeight: 19 },
+  price: { fontSize: 14, fontWeight: "700", color: "#111" },
+  remove: { fontSize: 12, color: "#999", fontWeight: "600" },
+
+  emptyWrap: { flex: 1, justifyContent: "center", alignItems: "center", paddingBottom: 80 },
+  emptyText: { fontSize: 16, fontWeight: "700", color: "#111", marginBottom: 6 },
+  emptySub: { fontSize: 13, color: "#999" },
 })

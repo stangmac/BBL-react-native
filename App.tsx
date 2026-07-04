@@ -24,6 +24,7 @@ export default function App() {
           <Stack.Screen
             name="Products"
             component={ProductList}
+            options={{ headerShown: false }}
           />
           <Stack.Screen
             name="ProductDetail"
